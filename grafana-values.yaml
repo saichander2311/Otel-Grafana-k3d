@@ -1,0 +1,47 @@
+replicas: 1
+
+adminUser: admin
+adminPassword: admin123
+
+persistence:
+  enabled: false
+
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Tempo
+        uid: tempo
+        type: tempo
+        url: http://tempo.monitoring.svc.cluster.local:3200
+        access: proxy
+        isDefault: true
+        editable: true
+
+livenessProbe:
+  httpGet:
+    path: /api/health
+    port: 3000
+  initialDelaySeconds: 180
+  timeoutSeconds: 10
+  failureThreshold: 6
+  periodSeconds: 15
+  successThreshold: 1
+
+readinessProbe:
+  httpGet:
+    path: /api/health
+    port: 3000
+  initialDelaySeconds: 60
+  timeoutSeconds: 10
+  failureThreshold: 6
+  periodSeconds: 15
+  successThreshold: 1
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
