@@ -17,7 +17,8 @@ This guide walks through setting up an observability stack—**OpenTelemetry Col
 
 1. Create a new public repository on GitHub named **`Otel-Grafana-k3d`**.
 
-   ![Create a new repository](images/01-create-repo.png)
+<img width="940" height="444" alt="image" src="https://github.com/user-attachments/assets/398b8eec-cf8d-4acf-a81f-17d38b1e0a9d" />
+
 
 2. Add the required configuration and application files to the repository:
    - `Otel-values.yaml` — Helm values for the OpenTelemetry Collector
@@ -26,7 +27,7 @@ This guide walks through setting up an observability stack—**OpenTelemetry Col
    - `api_error_stream.py` — Python application simulating API requests and errors with OpenTelemetry tracing
    - `README.md` — Project overview
 
-   ![Repository files](images/02-repo-files.png)
+<img width="940" height="440" alt="image" src="https://github.com/user-attachments/assets/b46865a3-09a4-48a5-bb00-a2073a7a95c2" />
 
 ---
 
@@ -34,11 +35,12 @@ This guide walks through setting up an observability stack—**OpenTelemetry Col
 
 1. From the `saichander2311/Otel-Grafana-k3d` repository, create a new Codespace on the `main` branch using a **4-core** machine type.
 
-   ![Create codespace](images/03-create-codespace.png)
+<img width="940" height="360" alt="image" src="https://github.com/user-attachments/assets/cea84f8e-7cc7-4f78-aa4d-1ae8e3d9e69d" />
+
 
 2. Once the Codespace initializes, open the integrated terminal and review `grafana-values.yaml` to verify that Tempo (`http://tempo.monitoring.svc.cluster.local:3200`) is configured as the default data source.
 
-   ![Codespace workspace](images/04-codespace-workspace.png)
+<img width="940" height="425" alt="image" src="https://github.com/user-attachments/assets/586771b6-5dd3-4118-9da6-e238469bb73e" />
 
 ---
 
@@ -59,7 +61,7 @@ This guide walks through setting up an observability stack—**OpenTelemetry Col
      --k3s-arg "--disable=traefik@server:0"
    ```
 
-   ![Install k3d and create cluster](images/05-install-k3d-cluster.png)
+<img width="940" height="498" alt="image" src="https://github.com/user-attachments/assets/4b958f0c-642d-452e-b337-db3ea8b0dea5" />
 
 3. Verify the cluster node is `Ready` and create the `monitoring` namespace:
 
@@ -69,7 +71,7 @@ This guide walks through setting up an observability stack—**OpenTelemetry Col
    kubectl get ns
    ```
 
-   ![Check nodes and create namespace](images/06-nodes-and-namespace.png)
+<img width="940" height="226" alt="image" src="https://github.com/user-attachments/assets/dbac9472-53c8-4cf9-946b-1fb71d8da1a5" />
 
 ---
 
@@ -84,7 +86,7 @@ This guide walks through setting up an observability stack—**OpenTelemetry Col
    helm repo update
    ```
 
-   ![Add and update Helm repos](images/07-helm-repo-add.png)
+<img width="940" height="286" alt="image" src="https://github.com/user-attachments/assets/110b1aae-fc2f-41a3-8cb8-988876eab3ca" />
 
 2. Confirm that all three repositories appear in your Helm repository list:
 
@@ -92,7 +94,7 @@ This guide walks through setting up an observability stack—**OpenTelemetry Col
    helm repo list
    ```
 
-   ![Helm repo list](images/08-helm-repo-list.png)
+<img width="940" height="134" alt="image" src="https://github.com/user-attachments/assets/82246b93-0479-45ad-b0ac-b7898fde2ed2" />
 
 ---
 
@@ -108,7 +110,7 @@ helm upgrade --install prometheus-operator-crds \
   --namespace monitoring
 ```
 
-![Install Prometheus Operator CRDs](images/09-install-crds.png)
+<img width="940" height="244" alt="image" src="https://github.com/user-attachments/assets/a216647e-56aa-4672-904d-9e2c8cc293d7" />
 
 ---
 
@@ -122,7 +124,7 @@ helm upgrade --install prometheus-operator-crds \
      --values tempo-values.yaml
    ```
 
-   ![Deploy Tempo](images/10-deploy-tempo.png)
+<img width="940" height="285" alt="image" src="https://github.com/user-attachments/assets/77308762-087f-427c-8935-dbe43b5952e0" />
 
 2. Verify that the `tempo-0` pod (`2/2 Running`) and the `tempo` ClusterIP service (ports `3200`, `4317`, `4318`, etc.) are active:
 
@@ -131,7 +133,7 @@ helm upgrade --install prometheus-operator-crds \
    kubectl get svc -n monitoring
    ```
 
-   ![Verify Tempo pod and service](images/11-verify-tempo.png)
+<img width="940" height="128" alt="image" src="https://github.com/user-attachments/assets/201d73b6-be57-4308-aa9c-496d938c904f" />
 
 ---
 
@@ -145,7 +147,7 @@ helm upgrade --install prometheus-operator-crds \
      --values Otel-values.yaml
    ```
 
-   ![Deploy OpenTelemetry Collector](images/12-deploy-otel.png)
+<img width="940" height="195" alt="image" src="https://github.com/user-attachments/assets/c036bc78-23c1-417f-b164-da3ae0815228" />
 
 2. Confirm that the `otel-opentelemetry-collector` pod (`1/1 Running`) and service (exposing OTLP ports `4317` and `4318`) are running:
 
@@ -154,7 +156,7 @@ helm upgrade --install prometheus-operator-crds \
    kubectl get svc -n monitoring
    ```
 
-   ![Verify OpenTelemetry pod and service](images/13-verify-otel.png)
+<img width="940" height="181" alt="image" src="https://github.com/user-attachments/assets/2612f844-62e4-4c6f-83c3-c3d95add3771" />
 
 ---
 
@@ -168,7 +170,7 @@ helm upgrade --install prometheus-operator-crds \
      --values grafana-values.yaml
    ```
 
-   ![Deploy Grafana](images/14-deploy-grafana.png)
+<img width="940" height="463" alt="image" src="https://github.com/user-attachments/assets/a2635e07-4615-48be-8c01-ba58546c9445" />
 
 2. Verify that all three components (`grafana`, `otel-opentelemetry-collector`, and `tempo-0`) are running in the `monitoring` namespace:
 
@@ -177,7 +179,7 @@ helm upgrade --install prometheus-operator-crds \
    kubectl get svc -n monitoring
    ```
 
-   ![Verify Grafana pod and service](images/15-verify-grafana.png)
+<img width="940" height="225" alt="image" src="https://github.com/user-attachments/assets/1ce22505-6803-4f78-8fe8-e483ebba99a2" />
 
 3. Forward local port `3000` to the Grafana service (`port 80`):
 
@@ -185,7 +187,7 @@ helm upgrade --install prometheus-operator-crds \
    kubectl port-forward -n monitoring svc/grafana 3000:80
    ```
 
-   ![Port forward Grafana](images/16-port-forward-grafana.png)
+<img width="940" height="144" alt="image" src="https://github.com/user-attachments/assets/9f1c6714-b68c-4f30-b782-57d8d1549b07" />
 
 ---
 
@@ -199,7 +201,7 @@ helm upgrade --install prometheus-operator-crds \
 
    > **Troubleshooting (`Connection refused`):** If the script outputs `"export_error": "<urlopen error [Errno 111] Connection refused>"` and `"exported": false`, the application cannot yet reach the collector's OTLP HTTP port (`4318`) on `localhost`.
 
-   ![Initial run showing connection refused](images/17-python-connection-refused.png)
+<img width="940" height="219" alt="image" src="https://github.com/user-attachments/assets/a408c8ee-38e9-48f0-9154-f434de65ce9b" />
 
 2. In a separate terminal, forward local port `4318` to the `otel-opentelemetry-collector` service:
 
@@ -207,7 +209,7 @@ helm upgrade --install prometheus-operator-crds \
    kubectl port-forward -n monitoring svc/otel-opentelemetry-collector 4318:4318
    ```
 
-   ![Port forward OTel Collector 4318](images/18-port-forward-otel.png)
+<img width="940" height="176" alt="image" src="https://github.com/user-attachments/assets/1b0b2d1c-eb6e-4aeb-9012-c7850fe1632a" />
 
 3. Re-run `python3 api_error_stream.py`. Each simulated request (`/api/health`, `/api/payments`, including `502` error responses) will now generate a `trace_id` and show `"exported": true`:
 
@@ -215,7 +217,7 @@ helm upgrade --install prometheus-operator-crds \
    python3 api_error_stream.py
    ```
 
-   ![Successful trace export](images/19-python-exported-true.png)
+<img width="940" height="189" alt="image" src="https://github.com/user-attachments/assets/b0c5ffa1-47cc-40f2-b7f5-99709ebf0104" />
 
 ---
 
@@ -223,11 +225,11 @@ helm upgrade --install prometheus-operator-crds \
 
 1. Open Grafana in your browser (via the forwarded port `3000`) and log in using the credentials defined in `grafana-values.yaml` (`admin` / `admin123`).
 
-   ![Grafana welcome screen](images/20-grafana-home.png)
+<img width="940" height="453" alt="image" src="https://github.com/user-attachments/assets/45799fb2-32ed-4aa2-bb24-bdcc54acc326" />
 
 2. Navigate to **Connections → Data sources** and confirm that **Tempo** (`http://tempo.monitoring.svc.cluster.local:3200`) is listed as the `default` data source.
 
-   ![Grafana data sources](images/21-grafana-datasources.png)
+<img width="940" height="327" alt="image" src="https://github.com/user-attachments/assets/36989585-4783-4e61-bb10-fca769da819f" />
 
 3. Go to **Explore**, select **Tempo**, switch the query type to **TraceQL**, and run the following query to inspect traces from the Python service:
 
@@ -235,35 +237,7 @@ helm upgrade --install prometheus-operator-crds \
    { resource.service.name = "api-gateway-sim" }
    ```
 
-   ![Explore traces in Grafana with TraceQL](images/22-grafana-traceql.png)
+<img width="940" height="451" alt="image" src="https://github.com/user-attachments/assets/0e671c3d-cfd8-4e60-a9f2-a4fd89b7fc12" />
 
 ---
 
-## Screenshot Placement Reference
-
-Save your 22 screenshots inside an `images/` folder next to this Markdown file using the filenames below so all image links render automatically:
-
-| Step | Filename | Description |
-| :--- | :--- | :--- |
-| 1.1 | `images/01-create-repo.png` | GitHub new repository creation (`Otel-Grafana-k3d`) |
-| 1.2 | `images/02-repo-files.png` | Repository file structure with YAML configs and Python script |
-| 2.1 | `images/03-create-codespace.png` | GitHub Codespace creation screen (4-core machine) |
-| 2.2 | `images/04-codespace-workspace.png` | VS Code Codespace showing `grafana-values.yaml` and terminal |
-| 3.1 | `images/05-install-k3d-cluster.png` | Installing `k3d` and creating `ai-devops-lab` cluster |
-| 3.3 | `images/06-nodes-and-namespace.png` | Checking cluster nodes and creating `monitoring` namespace |
-| 4.1 | `images/07-helm-repo-add.png` | Adding Grafana, OpenTelemetry, and Prometheus Helm repos |
-| 4.2 | `images/08-helm-repo-list.png` | Listing configured Helm repositories |
-| 5 | `images/09-install-crds.png` | Checking and installing `prometheus-operator-crds` |
-| 6.1 | `images/10-deploy-tempo.png` | Installing Tempo via Helm |
-| 6.2 | `images/11-verify-tempo.png` | Checking Tempo pod and service status |
-| 7.1 | `images/12-deploy-otel.png` | Installing OpenTelemetry Collector via Helm |
-| 7.2 | `images/13-verify-otel.png` | Checking OpenTelemetry Collector pod and service status |
-| 8.1 | `images/14-deploy-grafana.png` | Installing Grafana via Helm |
-| 8.2 | `images/15-verify-grafana.png` | Checking all pods and services in `monitoring` |
-| 8.3 | `images/16-port-forward-grafana.png` | Port-forwarding Grafana service (`3000:80`) |
-| 9.1 | `images/17-python-connection-refused.png` | Running `api_error_stream.py` before port-forwarding `4318` |
-| 9.2 | `images/18-port-forward-otel.png` | Port-forwarding OpenTelemetry Collector (`4318:4318`) |
-| 9.3 | `images/19-python-exported-true.png` | Re-running `api_error_stream.py` with `"exported": true` |
-| 10.1 | `images/20-grafana-home.png` | Grafana home screen after login |
-| 10.2 | `images/21-grafana-datasources.png` | Grafana data sources showing Tempo as default |
-| 10.3 | `images/22-grafana-traceql.png` | Querying `api-gateway-sim` traces in Grafana Explore with TraceQL |
